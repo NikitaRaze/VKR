@@ -1,0 +1,153 @@
+Altera SOPC Builder Version 11.01 Build 208
+Copyright (c) 1999-2009 Altera Corporation.  All rights reserved.
+
+
+No .sopc_builder configuration file(!)
+# 2026.12.18 15:37:27 (*) mk_custom_sdk starting
+# 2026.12.18 15:37:27 (*) Reading project C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem.ptf.
+
+# 2026.12.18 15:37:27 (*) Finding all CPUs
+# 2026.12.18 15:37:27 (*) Finding all available components
+# 2026.12.18 15:37:27 (*) Reading C:/UFY/VKR/DE2_115_SOPC_Test_XstA/.sopc_builder/install.ptf
+
+# 2026.12.18 15:37:27 (*) Found 63 components
+
+# 2026.12.18 15:37:28 (*) Finding all peripherals
+
+# 2026.12.18 15:37:28 (*) Finding software components
+
+# 2026.12.18 15:37:28 (*) (Legacy SDK Generation Skipped)
+# 2026.12.18 15:37:28 (*) (All TCL Script Generation Skipped)
+# 2026.12.18 15:37:28 (*) (No Libraries Built)
+# 2026.12.18 15:37:28 (*) (Contents Generation Skipped)
+# 2026.12.18 15:37:28 (*) mk_custom_sdk finishing
+# 2026.12.18 15:37:28 (*) Starting generation for system: NiosSystem.
+
+.
+.
+.
+.
+.
+.
+.
+.
+
+# 2026.12.18 15:37:28 (*) Running Generator Program for cpu_0
+
+# 2026.12.18 15:37:29 (*)   IP functional simulation model enabled: Uncheck System Generation Simulation box for faster generation if HDL Simulation not required.
+# 2026.12.18 15:37:29 (*) Starting Nios II generation
+# 2026.12.18 15:37:29 (*)   Checking for plaintext license.
+# 2026.12.18 15:37:30 (*)   Plaintext license not found.
+# 2026.12.18 15:37:30 (*)   Checking for encrypted license (non-evaluation).
+# 2026.12.18 15:37:30 (*)   Encrypted license found.  SOF will not be time-limited.
+# 2026.12.18 15:37:30 (*)   Getting CPU configuration settings
+
+# 2026.12.18 15:37:30 (*)   Elaborating CPU configuration settings
+# 2026.12.18 15:37:30 (*)   Creating all objects for CPU
+# 2026.12.18 15:37:30 (*)     Testbench
+# 2026.12.18 15:37:30 (*)     Instruction decoding
+# 2026.12.18 15:37:30 (*)       Instruction fields
+# 2026.12.18 15:37:30 (*)       Instruction decodes
+# 2026.12.18 15:37:31 (*)       Signals for RTL simulation waveforms
+# 2026.12.18 15:37:31 (*)       Instruction controls
+# 2026.12.18 15:37:31 (*)     Pipeline frontend
+# 2026.12.18 15:37:31 (*)     Pipeline backend
+
+# 2026.12.18 15:37:33 (*)   Creating 'C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem_sim/cpu_0.do'
+# 2026.12.18 15:37:33 (*)   Generating HDL from CPU objects
+# 2026.12.18 15:37:34 (*)   Creating encrypted HDL
+# 2026.12.18 15:37:36 (*)   Creating IP functional simulation model
+# 2026.12.18 15:37:42 (*) Done Nios II generation
+
+# 2026.12.18 15:37:42 (*) Running Generator Program for onchip_memory2_0
+
+# 2026.12.18 15:37:43 (*) Running Generator Program for jtag_uart_0
+
+# 2026.12.18 15:37:44 (*) Running Generator Program for timer_0
+
+# 2026.12.18 15:37:44 (*) Running Generator Program for sysid
+
+# 2026.12.18 15:37:45 (*) Running Generator Program for Led
+
+# 2026.12.18 15:37:45 (*) Running Generator Program for sw
+
+# 2026.12.18 15:37:46 (*) Running Generator Program for uart_0
+
+
+# 2026.12.18 15:37:47 (*) Making arbitration and system (top) modules.
+
+# 2026.12.18 15:37:50 (*) Generating Quartus symbol for top level: NiosSystem
+
+# 2026.12.18 15:37:50 (*) Symbol C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem.bsf already exists, no need to regenerate
+# 2026.12.18 15:37:50 (*) Creating command-line system-generation script: C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem_generation_script
+
+# 2026.12.18 15:37:50 (*) Running setup for HDL simulator: modelsim
+
+
+Building ModelSim Project
+
+Reading C:/altera/91sp2/modelsim_ase/tcl/vsim/pref.tcl 
+
+Reading C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem_sim/modelsim.tcl 
+
+c:/altera/11.0sp1/quartus//sopc_builder
+c:/altera/11.0sp1/quartus//bin/perl
+Sopc_Builder Directory: c:/altera/11.0sp1/quartus//sopc_builder 
+
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@ 
+@@ 
+@@ setup_sim.do 
+@@ 
+@@ Defined aliases: 
+@@ 
+@@ s -- Load all design (HDL) files. 
+@@ re-vlog/re-vcom and re-vsim the design. 
+@@ 
+@@ s_cycloneiv -- For Modelsim SE, compile Cyclone IV models. (Ignored 
+@@ in Modelsim AE.) 
+@@ 
+@@ s_stratixiv -- For Modelsim SE, compile Stratix IV models. (Ignored 
+@@ in Modelsim AE.) 
+@@ 
+@@ s_stratixv -- For Modelsim SE, compile Stratix V models. (Ignored 
+@@ in Modelsim AE.) 
+@@ 
+@@ w -- Sets-up waveforms for this design 
+
+@@ Each SOPC-Builder component may have 
+@@ signals 'marked' for display during 
+@@ simulation. This command opens a wave- 
+@@ window containing all such signals. 
+@@ 
+@@ l -- Sets-up list waveforms for this design 
+@@ Each SOPC-Builder component may have 
+@@ signals 'marked' for listing during 
+@@ simulation. This command opens a list- 
+@@ window containing all such signals. 
+@@ 
+@@ uart_0_log -- display interactive output window for uart_0 
+@@ jtag_uart_0_log -- display interactive output window for jtag_uart_0 
+
+@@ 
+@@ h -- print this message 
+@@ 
+@@ 
+
+# 6.5b
+
+
+# do create_NiosSystem_project.do 
+
+# Loading project NiosSystem_sim
+
+# 2026.12.18 15:37:52 (*) Completed generation for system: NiosSystem.
+# 2026.12.18 15:37:52 (*) THE FOLLOWING SYSTEM ITEMS HAVE BEEN GENERATED:
+  SOPC Builder database : C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem.ptf 
+  System HDL Model : C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem.v 
+  System Generation Script : C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem_generation_script 
+  HDL Simulation Directory : C:/UFY/VKR/DE2_115_SOPC_Test_XstA/NiosSystem_sim 
+
+# 2026.12.18 15:37:52 (*) SUCCESS: SYSTEM GENERATION COMPLETED.
+
+
+Press 'Exit' to exit.

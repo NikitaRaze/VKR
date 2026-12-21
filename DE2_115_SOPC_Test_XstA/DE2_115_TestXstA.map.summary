@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Dec 18 15:38:57 2026
+Quartus II Version : 11.0 Build 208 07/03/2011 SP 1 SJ Full Version
+Revision Name : DE2_115_TestXstA
+Top-level Entity Name : DE2_115_TestXstA
+Family : Cyclone IV E
+Total logic elements : 9,532
+    Total combinational functions : 6,343
+    Dedicated logic registers : 5,969
+Total registers : 5969
+Total pins : 22
+Total virtual pins : 0
+Total memory bits : 99,584
+Embedded Multiplier 9-bit elements : 4
+Total PLLs : 1

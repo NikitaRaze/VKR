@@ -1,0 +1,678 @@
+
+cpu_0.elf:     file format elf32-littlenios2
+
+
+Disassembly of section .entry:
+
+00002000 <__reset>:
+#if NIOS2_ICACHE_SIZE > 0 && defined(ALT_ALLOW_CODE_AT_RESET) && !defined(ALT_SIM_OPTIMIZE)
+    /* Assume the instruction cache size is always a power of two. */
+#if NIOS2_ICACHE_SIZE > 0x8000
+    movhi r2, %hi(NIOS2_ICACHE_SIZE)
+#else
+    movui r2, NIOS2_ICACHE_SIZE
+    2000:	00820014 	movui	r2,2048
+#endif
+
+0:
+    initi r2
+    2004:	1001483a 	initi	r2
+    addi r2, r2, -NIOS2_ICACHE_LINE_SIZE
+    2008:	10bff804 	addi	r2,r2,-32
+    bgt r2, zero, 0b
+    200c:	00bffd16 	blt	zero,r2,2004 <__reset+0x4>
+ * Jump to the _start entry point in the .text section if reset code
+ * is allowed or if optimizing for RTL simulation.
+ */
+#if defined(ALT_ALLOW_CODE_AT_RESET) || defined(ALT_SIM_OPTIMIZE)
+    /* Jump to the _start entry point in the .text section. */
+    movhi r1, %hi(_start)
+    2010:	00400034 	movhi	at,0
+    ori r1, r1, %lo(_start)
+    2014:	08480814 	ori	at,at,8224
+    jmp r1
+    2018:	0800683a 	jmp	at
+    201c:	00000000 	call	0 <__alt_mem_onchip_memory2_0-0x2000>
+
+Disassembly of section .text:
+
+00002020 <_start>:
+#if (NIOS2_NUM_OF_SHADOW_REG_SETS == 0)    
+    /*
+     * Now that the caches are initialized, set up the stack pointer.
+     * The value provided by the linker is assumed to be correctly aligned.
+     */
+    movhi sp, %hi(__alt_stack_pointer)
+    2020:	06c00034 	movhi	sp,0
+    ori sp, sp, %lo(__alt_stack_pointer)
+    2024:	decf0014 	ori	sp,sp,15360
+
+    /* Set up the global pointer. */
+    movhi gp, %hi(_gp)
+    2028:	06800034 	movhi	gp,0
+    ori gp, gp, %lo(_gp)
+    202c:	d6a9fc14 	ori	gp,gp,42992
+ */
+#ifndef ALT_SIM_OPTIMIZE
+    /* Log that the BSS is about to be cleared. */
+    ALT_LOG_PUTS(alt_log_msg_bss)
+
+    movhi r2, %hi(__bss_start)
+    2030:	00800034 	movhi	r2,0
+    ori r2, r2, %lo(__bss_start)
+    2034:	1089fc14 	ori	r2,r2,10224
+
+    movhi r3, %hi(__bss_end)
+    2038:	00c00034 	movhi	r3,0
+    ori r3, r3, %lo(__bss_end)
+    203c:	18ca7f14 	ori	r3,r3,10748
+
+    beq r2, r3, 1f
+    2040:	10c00326 	beq	r2,r3,2050 <_start+0x30>
+
+0:
+    stw zero, (r2)
+    2044:	10000015 	stw	zero,0(r2)
+    addi r2, r2, 4
+    2048:	10800104 	addi	r2,r2,4
+    bltu r2, r3, 0b
+    204c:	10fffd36 	bltu	r2,r3,2044 <_start+0x24>
+     * section aren't defined until alt_load() has been called).
+     */
+    mov   et, zero
+#endif
+
+    call alt_load
+    2050:	00022d00 	call	22d0 <alt_load>
+
+    /* Log that alt_main is about to be called. */
+    ALT_LOG_PUTS(alt_log_msg_alt_main)
+
+    /* Call the C entry point. It should never return. */
+    call alt_main
+    2054:	00020d00 	call	20d0 <alt_main>
+
+00002058 <alt_after_alt_main>:
+
+    /* Wait in infinite loop in case alt_main does return. */
+alt_after_alt_main:
+    br alt_after_alt_main
+    2058:	003fff06 	br	2058 <alt_after_alt_main>
+
+0000205c <dct_write>:
+volatile alt_16 coefficients[256];
+volatile alt_u32 mismatches, error_flags, last_status;
+
+static void dct_write(unsigned index, alt_u32 data)
+{
+    IOWR(DCT_SOPC_0_BASE, index, data);
+    205c:	2109883a 	add	r4,r4,r4
+    2060:	2109883a 	add	r4,r4,r4
+    2064:	21542035 	stwio	r5,20608(r4)
+}
+    2068:	f800283a 	ret
+
+0000206c <dct_read>:
+
+static alt_u32 dct_read(unsigned index)
+{
+    return IORD(DCT_SOPC_0_BASE, index);
+    206c:	2109883a 	add	r4,r4,r4
+    2070:	2109883a 	add	r4,r4,r4
+}
+    2074:	20942037 	ldwio	r2,20608(r4)
+    2078:	f800283a 	ret
+
+0000207c <wait_status>:
+
+static int wait_status(unsigned expected)
+{
+    207c:	defffd04 	addi	sp,sp,-12
+    2080:	dc400115 	stw	r17,4(sp)
+    2084:	dc000015 	stw	r16,0(sp)
+    2088:	dfc00215 	stw	ra,8(sp)
+    208c:	2023883a 	mov	r17,r4
+    2090:	0409c404 	movi	r16,10000
+    unsigned timeout = 10000;
+    do {
+        last_status = dct_read(DCT_STATUS);
+    2094:	010000c4 	movi	r4,3
+    2098:	000206c0 	call	206c <dct_read>
+    209c:	d0a00015 	stw	r2,-32768(gp)
+        if (last_status == expected)
+    20a0:	d0a00017 	ldw	r2,-32768(gp)
+            return 1;
+    } while (--timeout);
+    20a4:	843fffc4 	addi	r16,r16,-1
+static int wait_status(unsigned expected)
+{
+    unsigned timeout = 10000;
+    do {
+        last_status = dct_read(DCT_STATUS);
+        if (last_status == expected)
+    20a8:	1440021e 	bne	r2,r17,20b4 <wait_status+0x38>
+    20ac:	00800044 	movi	r2,1
+    20b0:	00000206 	br	20bc <wait_status+0x40>
+            return 1;
+    } while (--timeout);
+    20b4:	803ff71e 	bne	r16,zero,2094 <wait_status+0x18>
+    20b8:	0005883a 	mov	r2,zero
+    return 0;
+}
+    20bc:	dfc00217 	ldw	ra,8(sp)
+    20c0:	dc400117 	ldw	r17,4(sp)
+    20c4:	dc000017 	ldw	r16,0(sp)
+    20c8:	dec00304 	addi	sp,sp,12
+    20cc:	f800283a 	ret
+
+000020d0 <alt_main>:
+    }
+}
+
+int main(void) __attribute__((weak, alias("alt_main")));
+int alt_main(void)
+{
+    20d0:	defffc04 	addi	sp,sp,-16
+    unsigned result;
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, 0x40);
+    20d4:	00801004 	movi	r2,64
+    20d8:	00d41004 	movi	r3,20544
+    }
+}
+
+int main(void) __attribute__((weak, alias("alt_main")));
+int alt_main(void)
+{
+    20dc:	dfc00315 	stw	ra,12(sp)
+    20e0:	dc800215 	stw	r18,8(sp)
+    20e4:	dc400115 	stw	r17,4(sp)
+    20e8:	dc000015 	stw	r16,0(sp)
+    unsigned result;
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, 0x40);
+    20ec:	18800035 	stwio	r2,0(r3)
+}
+
+static unsigned test_image(void)
+{
+    unsigned i;
+    if (dct_read(DCT_VERSION) != 0x00010000)
+    20f0:	0009883a 	mov	r4,zero
+int main(void) __attribute__((weak, alias("alt_main")));
+int alt_main(void)
+{
+    unsigned result;
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, 0x40);
+    mismatches = 0;
+    20f4:	d0200215 	stw	zero,-32760(gp)
+}
+
+static unsigned test_image(void)
+{
+    unsigned i;
+    if (dct_read(DCT_VERSION) != 0x00010000)
+    20f8:	000206c0 	call	206c <dct_read>
+    20fc:	00c00074 	movhi	r3,1
+    2100:	10c00226 	beq	r2,r3,210c <alt_main+0x3c>
+    2104:	04000044 	movi	r16,1
+    2108:	00004906 	br	2230 <alt_main+0x160>
+        return 1;
+    dct_write(DCT_RESET, 1);
+    210c:	01000044 	movi	r4,1
+    2110:	200b883a 	mov	r5,r4
+    2114:	000205c0 	call	205c <dct_write>
+    if (!wait_status(READY))
+    2118:	01000044 	movi	r4,1
+    211c:	000207c0 	call	207c <wait_status>
+    2120:	1000021e 	bne	r2,zero,212c <alt_main+0x5c>
+    2124:	04000084 	movi	r16,2
+    2128:	00004106 	br	2230 <alt_main+0x160>
+    212c:	04000034 	movhi	r16,0
+    2130:	84093c04 	addi	r16,r16,9456
+    2134:	0023883a 	mov	r17,zero
+        return 2;
+
+    for (i = 0; i < 256; ++i) {
+        dct_write(DCT_MEM_ADDR, i);
+    2138:	880b883a 	mov	r5,r17
+    213c:	010001c4 	movi	r4,7
+    2140:	000205c0 	call	205c <dct_write>
+        dct_write(DCT_MEM_IN_DATA, (alt_u32)pixels[i] & 0x1ffu);
+    2144:	81400007 	ldb	r5,0(r16)
+    2148:	01000184 	movi	r4,6
+        dct_write(DCT_MEM_CMD, WRITE_PIXEL);
+    214c:	84000044 	addi	r16,r16,1
+    if (!wait_status(READY))
+        return 2;
+
+    for (i = 0; i < 256; ++i) {
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_IN_DATA, (alt_u32)pixels[i] & 0x1ffu);
+    2150:	29407fcc 	andi	r5,r5,511
+    2154:	000205c0 	call	205c <dct_write>
+        dct_write(DCT_MEM_CMD, WRITE_PIXEL);
+    2158:	01000204 	movi	r4,8
+    215c:	01400044 	movi	r5,1
+    2160:	000205c0 	call	205c <dct_write>
+        return 1;
+    dct_write(DCT_RESET, 1);
+    if (!wait_status(READY))
+        return 2;
+
+    for (i = 0; i < 256; ++i) {
+    2164:	00800034 	movhi	r2,0
+    2168:	10897c04 	addi	r2,r2,9712
+    216c:	8c400044 	addi	r17,r17,1
+    2170:	80bff11e 	bne	r16,r2,2138 <alt_main+0x68>
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_IN_DATA, (alt_u32)pixels[i] & 0x1ffu);
+        dct_write(DCT_MEM_CMD, WRITE_PIXEL);
+    }
+    dct_write(DCT_BLOCK_COUNT, 4);
+    2174:	01000144 	movi	r4,5
+    2178:	01400104 	movi	r5,4
+    217c:	000205c0 	call	205c <dct_write>
+    dct_write(DCT_START, START_MEMORY);
+    2180:	01000084 	movi	r4,2
+    2184:	014000c4 	movi	r5,3
+    2188:	000205c0 	call	205c <dct_write>
+    if (!wait_status(READY | DONE))
+    218c:	01000144 	movi	r4,5
+    2190:	000207c0 	call	207c <wait_status>
+    2194:	1000041e 	bne	r2,zero,21a8 <alt_main+0xd8>
+    2198:	040000c4 	movi	r16,3
+    219c:	00002406 	br	2230 <alt_main+0x160>
+
+    for (i = 0; i < 256; ++i) {
+        int value;
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_CMD, READ_COEFFICIENT);
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+    21a0:	04000104 	movi	r16,4
+    21a4:	00002206 	br	2230 <alt_main+0x160>
+        dct_write(DCT_MEM_IN_DATA, (alt_u32)pixels[i] & 0x1ffu);
+        dct_write(DCT_MEM_CMD, WRITE_PIXEL);
+    }
+    dct_write(DCT_BLOCK_COUNT, 4);
+    dct_write(DCT_START, START_MEMORY);
+    if (!wait_status(READY | DONE))
+    21a8:	0021883a 	mov	r16,zero
+    21ac:	04800034 	movhi	r18,0
+    21b0:	94897c04 	addi	r18,r18,9712
+    21b4:	04400034 	movhi	r17,0
+    21b8:	8c49ff04 	addi	r17,r17,10236
+        return 3;
+
+    for (i = 0; i < 256; ++i) {
+        int value;
+        dct_write(DCT_MEM_ADDR, i);
+    21bc:	800b883a 	mov	r5,r16
+    21c0:	010001c4 	movi	r4,7
+    21c4:	000205c0 	call	205c <dct_write>
+        dct_write(DCT_MEM_CMD, READ_COEFFICIENT);
+    21c8:	01000204 	movi	r4,8
+    21cc:	01400084 	movi	r5,2
+    21d0:	000205c0 	call	205c <dct_write>
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+    21d4:	01000344 	movi	r4,13
+    21d8:	000207c0 	call	207c <wait_status>
+    dct_write(DCT_BLOCK_COUNT, 4);
+    dct_write(DCT_START, START_MEMORY);
+    if (!wait_status(READY | DONE))
+        return 3;
+
+    for (i = 0; i < 256; ++i) {
+    21dc:	84000044 	addi	r16,r16,1
+        int value;
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_CMD, READ_COEFFICIENT);
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+            return 4;
+        value = dct_read(DCT_MEM_OUT_DATA) & 0x7ff;
+    21e0:	01000244 	movi	r4,9
+
+    for (i = 0; i < 256; ++i) {
+        int value;
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_CMD, READ_COEFFICIENT);
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+    21e4:	103fee26 	beq	r2,zero,21a0 <alt_main+0xd0>
+            return 4;
+        value = dct_read(DCT_MEM_OUT_DATA) & 0x7ff;
+    21e8:	000206c0 	call	206c <dct_read>
+        if (value & 0x400)
+    21ec:	10c1000c 	andi	r3,r2,1024
+        int value;
+        dct_write(DCT_MEM_ADDR, i);
+        dct_write(DCT_MEM_CMD, READ_COEFFICIENT);
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+            return 4;
+        value = dct_read(DCT_MEM_OUT_DATA) & 0x7ff;
+    21f0:	1101ffcc 	andi	r4,r2,2047
+        if (value & 0x400)
+    21f4:	18000126 	beq	r3,zero,21fc <alt_main+0x12c>
+            value -= 0x800;
+    21f8:	213e0004 	addi	r4,r4,-2048
+        coefficients[i] = value;
+        if (value != expected_coefficients[i])
+    21fc:	9080000f 	ldh	r2,0(r18)
+        if (!wait_status(READY | DONE | MEM_RD_VALID))
+            return 4;
+        value = dct_read(DCT_MEM_OUT_DATA) & 0x7ff;
+        if (value & 0x400)
+            value -= 0x800;
+        coefficients[i] = value;
+    2200:	8900000d 	sth	r4,0(r17)
+    dct_write(DCT_BLOCK_COUNT, 4);
+    dct_write(DCT_START, START_MEMORY);
+    if (!wait_status(READY | DONE))
+        return 3;
+
+    for (i = 0; i < 256; ++i) {
+    2204:	94800084 	addi	r18,r18,2
+    2208:	8c400084 	addi	r17,r17,2
+            return 4;
+        value = dct_read(DCT_MEM_OUT_DATA) & 0x7ff;
+        if (value & 0x400)
+            value -= 0x800;
+        coefficients[i] = value;
+        if (value != expected_coefficients[i])
+    220c:	20800326 	beq	r4,r2,221c <alt_main+0x14c>
+            ++mismatches;
+    2210:	d0a00217 	ldw	r2,-32760(gp)
+    2214:	10800044 	addi	r2,r2,1
+    2218:	d0a00215 	stw	r2,-32760(gp)
+    dct_write(DCT_BLOCK_COUNT, 4);
+    dct_write(DCT_START, START_MEMORY);
+    if (!wait_status(READY | DONE))
+        return 3;
+
+    for (i = 0; i < 256; ++i) {
+    221c:	00804004 	movi	r2,256
+    2220:	80bfe61e 	bne	r16,r2,21bc <alt_main+0xec>
+            value -= 0x800;
+        coefficients[i] = value;
+        if (value != expected_coefficients[i])
+            ++mismatches;
+    }
+    return mismatches ? 5 : 0;
+    2224:	d0a00217 	ldw	r2,-32760(gp)
+    2228:	10001526 	beq	r2,zero,2280 <alt_main+0x1b0>
+    222c:	04000144 	movi	r16,5
+{
+    unsigned result;
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, 0x40);
+    mismatches = 0;
+    result = test_image();
+    error_flags = dct_read(DCT_ERROR);
+    2230:	01000104 	movi	r4,4
+    2234:	000206c0 	call	206c <dct_read>
+    2238:	d0a00115 	stw	r2,-32764(gp)
+    if (!result && error_flags)
+        result = 6;
+
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, result ? (0x80 | result) : 1);
+    223c:	80c02014 	ori	r3,r16,128
+    2240:	00941004 	movi	r2,20544
+    2244:	10c00035 	stwio	r3,0(r2)
+    2248:	00800034 	movhi	r2,0
+    224c:	10892604 	addi	r2,r2,9368
+    2250:	1007883a 	mov	r3,r2
+    2254:	01941d04 	movi	r6,20596
+    2258:	01541c04 	movi	r5,20592
+    225c:	00000506 	br	2274 <alt_main+0x1a4>
+
+/* A disconnected terminal must not block the hardware test. */
+static void report(const char *text)
+{
+    while (*text) {
+        if (!(IORD_ALTERA_AVALON_JTAG_UART_CONTROL(JTAG_UART_0_BASE) &
+    2260:	30800037 	ldwio	r2,0(r6)
+    2264:	10bfffec 	andhi	r2,r2,65535
+              ALTERA_AVALON_JTAG_UART_CONTROL_WSPACE_MSK))
+            break;
+        IOWR_ALTERA_AVALON_JTAG_UART_DATA(JTAG_UART_0_BASE, *text++);
+    2268:	18c00044 	addi	r3,r3,1
+
+/* A disconnected terminal must not block the hardware test. */
+static void report(const char *text)
+{
+    while (*text) {
+        if (!(IORD_ALTERA_AVALON_JTAG_UART_CONTROL(JTAG_UART_0_BASE) &
+    226c:	10001126 	beq	r2,zero,22b4 <alt_main+0x1e4>
+              ALTERA_AVALON_JTAG_UART_CONTROL_WSPACE_MSK))
+            break;
+        IOWR_ALTERA_AVALON_JTAG_UART_DATA(JTAG_UART_0_BASE, *text++);
+    2270:	29000035 	stwio	r4,0(r5)
+}
+
+/* A disconnected terminal must not block the hardware test. */
+static void report(const char *text)
+{
+    while (*text) {
+    2274:	19000007 	ldb	r4,0(r3)
+    2278:	203ff91e 	bne	r4,zero,2260 <alt_main+0x190>
+    227c:	00000d06 	br	22b4 <alt_main+0x1e4>
+{
+    unsigned result;
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, 0x40);
+    mismatches = 0;
+    result = test_image();
+    error_flags = dct_read(DCT_ERROR);
+    2280:	01000104 	movi	r4,4
+    2284:	000206c0 	call	206c <dct_read>
+    2288:	d0a00115 	stw	r2,-32764(gp)
+    if (!result && error_flags)
+    228c:	d0a00117 	ldw	r2,-32764(gp)
+    2290:	10000226 	beq	r2,zero,229c <alt_main+0x1cc>
+    2294:	04000184 	movi	r16,6
+    2298:	003fe806 	br	223c <alt_main+0x16c>
+        result = 6;
+
+    IOWR_ALTERA_AVALON_PIO_DATA(LED_BASE, result ? (0x80 | result) : 1);
+    229c:	00c00044 	movi	r3,1
+    22a0:	00941004 	movi	r2,20544
+    22a4:	10c00035 	stwio	r3,0(r2)
+    22a8:	00800034 	movhi	r2,0
+    22ac:	10892f04 	addi	r2,r2,9404
+    22b0:	003fe706 	br	2250 <alt_main+0x180>
+    report(result ? "FAIL: DCT, see LEDG and debugger\n" :
+                    "PASS: DCT 16x16, 4 blocks, 256/256 coefficients\n");
+    return 0; /* The BSP startup code waits here until the next reset. */
+}
+    22b4:	0005883a 	mov	r2,zero
+    22b8:	dfc00317 	ldw	ra,12(sp)
+    22bc:	dc800217 	ldw	r18,8(sp)
+    22c0:	dc400117 	ldw	r17,4(sp)
+    22c4:	dc000017 	ldw	r16,0(sp)
+    22c8:	dec00404 	addi	sp,sp,16
+    22cc:	f800283a 	ret
+
+000022d0 <alt_load>:
+    22d0:	defffe04 	addi	sp,sp,-8
+    22d4:	dfc00115 	stw	ra,4(sp)
+    22d8:	df000015 	stw	fp,0(sp)
+    22dc:	d839883a 	mov	fp,sp
+    22e0:	01000034 	movhi	r4,0
+    22e4:	2109fc04 	addi	r4,r4,10224
+    22e8:	01400034 	movhi	r5,0
+    22ec:	2949fc04 	addi	r5,r5,10224
+    22f0:	01800034 	movhi	r6,0
+    22f4:	3189fc04 	addi	r6,r6,10224
+    22f8:	00023500 	call	2350 <alt_load_section>
+    22fc:	01000034 	movhi	r4,0
+    2300:	21080804 	addi	r4,r4,8224
+    2304:	01400034 	movhi	r5,0
+    2308:	29480804 	addi	r5,r5,8224
+    230c:	01800034 	movhi	r6,0
+    2310:	31880804 	addi	r6,r6,8224
+    2314:	00023500 	call	2350 <alt_load_section>
+    2318:	01000034 	movhi	r4,0
+    231c:	21092604 	addi	r4,r4,9368
+    2320:	01400034 	movhi	r5,0
+    2324:	29492604 	addi	r5,r5,9368
+    2328:	01800034 	movhi	r6,0
+    232c:	3189fc04 	addi	r6,r6,10224
+    2330:	00023500 	call	2350 <alt_load_section>
+    2334:	00023bc0 	call	23bc <alt_dcache_flush_all>
+    2338:	00023d80 	call	23d8 <alt_icache_flush_all>
+    233c:	e037883a 	mov	sp,fp
+    2340:	dfc00117 	ldw	ra,4(sp)
+    2344:	df000017 	ldw	fp,0(sp)
+    2348:	dec00204 	addi	sp,sp,8
+    234c:	f800283a 	ret
+
+00002350 <alt_load_section>:
+    2350:	defffc04 	addi	sp,sp,-16
+    2354:	df000315 	stw	fp,12(sp)
+    2358:	df000304 	addi	fp,sp,12
+    235c:	e13ffd15 	stw	r4,-12(fp)
+    2360:	e17ffe15 	stw	r5,-8(fp)
+    2364:	e1bfff15 	stw	r6,-4(fp)
+    2368:	e0fffe17 	ldw	r3,-8(fp)
+    236c:	e0bffd17 	ldw	r2,-12(fp)
+    2370:	18800e26 	beq	r3,r2,23ac <alt_load_section+0x5c>
+    2374:	00000a06 	br	23a0 <alt_load_section+0x50>
+    2378:	e0bffd17 	ldw	r2,-12(fp)
+    237c:	10c00017 	ldw	r3,0(r2)
+    2380:	e0bffe17 	ldw	r2,-8(fp)
+    2384:	10c00015 	stw	r3,0(r2)
+    2388:	e0bffe17 	ldw	r2,-8(fp)
+    238c:	10800104 	addi	r2,r2,4
+    2390:	e0bffe15 	stw	r2,-8(fp)
+    2394:	e0bffd17 	ldw	r2,-12(fp)
+    2398:	10800104 	addi	r2,r2,4
+    239c:	e0bffd15 	stw	r2,-12(fp)
+    23a0:	e0fffe17 	ldw	r3,-8(fp)
+    23a4:	e0bfff17 	ldw	r2,-4(fp)
+    23a8:	18bff31e 	bne	r3,r2,2378 <alt_load_section+0x28>
+    23ac:	e037883a 	mov	sp,fp
+    23b0:	df000017 	ldw	fp,0(sp)
+    23b4:	dec00104 	addi	sp,sp,4
+    23b8:	f800283a 	ret
+
+000023bc <alt_dcache_flush_all>:
+/*
+ * alt_dcache_flush_all() is called to flush the entire data cache.
+ */
+
+void alt_dcache_flush_all (void)
+{
+    23bc:	deffff04 	addi	sp,sp,-4
+    23c0:	df000015 	stw	fp,0(sp)
+    23c4:	d839883a 	mov	fp,sp
+  for (i = (char*) 0; i < (char*) NIOS2_DCACHE_SIZE; i+= NIOS2_DCACHE_LINE_SIZE)
+  { 
+    __asm__ volatile ("flushd (%0)" :: "r" (i));
+  }
+#endif /* NIOS2_DCACHE_SIZE > 0 */
+}
+    23c8:	e037883a 	mov	sp,fp
+    23cc:	df000017 	ldw	fp,0(sp)
+    23d0:	dec00104 	addi	sp,sp,4
+    23d4:	f800283a 	ret
+
+000023d8 <alt_icache_flush_all>:
+/*
+ * alt_icache_flush_all() is called to flush the entire instruction cache.
+ */
+
+void alt_icache_flush_all (void)
+{
+    23d8:	defffe04 	addi	sp,sp,-8
+    23dc:	dfc00115 	stw	ra,4(sp)
+    23e0:	df000015 	stw	fp,0(sp)
+    23e4:	d839883a 	mov	fp,sp
+#if NIOS2_ICACHE_SIZE > 0
+  alt_icache_flush (0, NIOS2_ICACHE_SIZE);
+    23e8:	0009883a 	mov	r4,zero
+    23ec:	01420004 	movi	r5,2048
+    23f0:	00024080 	call	2408 <alt_icache_flush>
+#endif
+}
+    23f4:	e037883a 	mov	sp,fp
+    23f8:	dfc00117 	ldw	ra,4(sp)
+    23fc:	df000017 	ldw	fp,0(sp)
+    2400:	dec00204 	addi	sp,sp,8
+    2404:	f800283a 	ret
+
+00002408 <alt_icache_flush>:
+ * alt_icache_flush() is called to flush the instruction cache for a memory
+ * region of length "len" bytes, starting at address "start".
+ */
+
+void alt_icache_flush (void* start, alt_u32 len)
+{
+    2408:	defffb04 	addi	sp,sp,-20
+    240c:	df000415 	stw	fp,16(sp)
+    2410:	df000404 	addi	fp,sp,16
+    2414:	e13ffe15 	stw	r4,-8(fp)
+    2418:	e17fff15 	stw	r5,-4(fp)
+
+  /*
+   * This is the most we would ever need to flush.
+   */
+ 
+  if (len > NIOS2_ICACHE_SIZE)
+    241c:	e0bfff17 	ldw	r2,-4(fp)
+    2420:	10820070 	cmpltui	r2,r2,2049
+    2424:	1000021e 	bne	r2,zero,2430 <alt_icache_flush+0x28>
+  {
+    len = NIOS2_ICACHE_SIZE;
+    2428:	00820004 	movi	r2,2048
+    242c:	e0bfff15 	stw	r2,-4(fp)
+  }
+
+  end = ((char*) start) + len;
+    2430:	e0fffe17 	ldw	r3,-8(fp)
+    2434:	e0bfff17 	ldw	r2,-4(fp)
+    2438:	1885883a 	add	r2,r3,r2
+    243c:	e0bffc15 	stw	r2,-16(fp)
+
+  for (i = start; i < end; i+= NIOS2_ICACHE_LINE_SIZE)
+    2440:	e0bffe17 	ldw	r2,-8(fp)
+    2444:	e0bffd15 	stw	r2,-12(fp)
+    2448:	00000506 	br	2460 <alt_icache_flush+0x58>
+  { 
+    __asm__ volatile ("flushi %0" :: "r" (i)); 
+    244c:	e0bffd17 	ldw	r2,-12(fp)
+    2450:	1000603a 	flushi	r2
+    len = NIOS2_ICACHE_SIZE;
+  }
+
+  end = ((char*) start) + len;
+
+  for (i = start; i < end; i+= NIOS2_ICACHE_LINE_SIZE)
+    2454:	e0bffd17 	ldw	r2,-12(fp)
+    2458:	10800804 	addi	r2,r2,32
+    245c:	e0bffd15 	stw	r2,-12(fp)
+    2460:	e0fffd17 	ldw	r3,-12(fp)
+    2464:	e0bffc17 	ldw	r2,-16(fp)
+    2468:	18bff836 	bltu	r3,r2,244c <alt_icache_flush+0x44>
+   * For an unaligned flush request, we've got one more line left.
+   * Note that this is dependent on NIOS2_ICACHE_LINE_SIZE to be a 
+   * multiple of 2 (which it always is).
+   */
+
+  if (((alt_u32) start) & (NIOS2_ICACHE_LINE_SIZE - 1))
+    246c:	e0bffe17 	ldw	r2,-8(fp)
+    2470:	108007cc 	andi	r2,r2,31
+    2474:	1005003a 	cmpeq	r2,r2,zero
+    2478:	1000021e 	bne	r2,zero,2484 <alt_icache_flush+0x7c>
+  {
+    __asm__ volatile ("flushi %0" :: "r" (i));
+    247c:	e0bffd17 	ldw	r2,-12(fp)
+    2480:	1000603a 	flushi	r2
+  /* 
+   * Having flushed the cache, flush any stale instructions in the 
+   * pipeline 
+   */
+
+  __asm__ volatile ("flushp");
+    2484:	0000203a 	flushp
+
+#endif /* NIOS2_ICACHE_SIZE > 0 */
+}
+    2488:	e037883a 	mov	sp,fp
+    248c:	df000017 	ldw	fp,0(sp)
+    2490:	dec00104 	addi	sp,sp,4
+    2494:	f800283a 	ret

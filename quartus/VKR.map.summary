@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Fri Dec 18 15:18:16 2026
+Quartus II Version : 11.0 Build 208 07/03/2011 SP 1 SJ Full Version
+Revision Name : VKR
+Top-level Entity Name : dct_avalon_top
+Family : Cyclone IV E
+Total logic elements : 6,536
+    Total combinational functions : 3,877
+    Dedicated logic registers : 4,119
+Total registers : 4119
+Total pins : 93
+Total virtual pins : 0
+Total memory bits : 5,120
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

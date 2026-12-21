@@ -1,0 +1,10 @@
+../peakrdl/0_system_if_sv/avalon_mm_intf.sv
+../peakrdl_dct_avalon/generated/dct_regs_pkg.sv
+../peakrdl_dct_avalon/generated/dct_regs.sv
+../peakrdl_dct_avalon/dct_avalon_wrapper.sv
+../rtl/dct8_1d_pipeline.sv
+../rtl/parallel_transpose_8x8.sv
+../rtl/top_2d_dct_8x8.sv
+memory/dct_mm_input_ram.sv
+memory/dct_fifo.sv
+dct_avalon_top.sv
