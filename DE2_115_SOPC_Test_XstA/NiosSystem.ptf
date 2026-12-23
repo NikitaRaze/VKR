@@ -2717,7 +2717,7 @@ SYSTEM NiosSystem
       }
       HDL_INFO 
       {
-         Simulation_HDL_Files = "C:/UFY/VKR/peakrdl/0_system_if_sv/avalon_mm_intf.sv,C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs_pkg.sv,C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs.sv,C:/UFY/VKR/peakrdl_dct_avalon/dct_avalon_wrapper.sv,C:/UFY/VKR/dct8_1d_pipeline.sv,C:/UFY/VKR/parallel_transpose_8x8.sv,C:/UFY/VKR/top_2d_dct_8x8.sv,C:/UFY/VKR/dct_top_level/memory/dct_mm_input_ram.sv,C:/UFY/VKR/dct_top_level/memory/dct_fifo.sv,C:/UFY/VKR/dct_top_level/dct_avalon_top.sv,__PROJECT_DIRECTORY__/dct_sopc.sv,__PROJECT_DIRECTORY__/dct_sopc_0.v";
+         Simulation_HDL_Files = "__PROJECT_DIRECTORY__/../peakrdl/0_system_if_sv/avalon_mm_intf.sv,__PROJECT_DIRECTORY__/../peakrdl_dct_avalon/generated/dct_regs_pkg.sv,__PROJECT_DIRECTORY__/../peakrdl_dct_avalon/generated/dct_regs.sv,__PROJECT_DIRECTORY__/../peakrdl_dct_avalon/dct_avalon_wrapper.sv,__PROJECT_DIRECTORY__/../rtl/dct8_1d_pipeline.sv,__PROJECT_DIRECTORY__/../rtl/parallel_transpose_8x8.sv,__PROJECT_DIRECTORY__/../rtl/top_2d_dct_8x8.sv,__PROJECT_DIRECTORY__/../dct_top_level/memory/dct_mm_input_ram.sv,__PROJECT_DIRECTORY__/../dct_top_level/memory/dct_fifo.sv,__PROJECT_DIRECTORY__/../dct_top_level/dct_avalon_top.sv,__PROJECT_DIRECTORY__/dct_sopc.sv,__PROJECT_DIRECTORY__/dct_sopc_0.v";
       }
       WIZARD_SCRIPT_ARGUMENTS 
       {

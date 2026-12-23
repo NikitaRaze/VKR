@@ -27,7 +27,7 @@ DE2_115_TestXstA.bdf
 | Адаптер SOPC Builder и верхний уровень Avalon-MM | `dct_sopc.sv`, `dct_avalon_top.sv` |
 | Интерфейс и регистры PeakRDL | `avalon_mm_intf.sv`, `dct_regs_pkg.sv`, `dct_regs.sv`, `dct_avalon_wrapper.sv` |
 | Входная RAM и выходной FIFO | `dct_mm_input_ram.sv`, `dct_fifo.sv` |
-| Вычисления и транспонирование | `dct8_1d_pipeline.sv`, `parallel_transpose_8x8.sv`, `top_2d_dct_8x8.sv` |
+| Вычисления и транспонирование | `../rtl/dct8_1d_pipeline.sv`, `../rtl/parallel_transpose_8x8.sv`, `../rtl/top_2d_dct_8x8.sv` |
 
 В исходном проекте `into_extfunc` передавал сигналы через внешний порт в BDF. Здесь весь тракт обработки входит в компонент. Второй экземпляр DCT в BDF и отдельные назначения файлов DCT в QSF не нужны.
 
@@ -35,7 +35,7 @@ DE2_115_TestXstA.bdf
 
 - [dct_sopc_hw.tcl](dct_sopc_hw.tcl) описывает интерфейсы clock, reset и s1, список исходников и размер окна.
 - [dct_sopc.sv](dct_sopc.sv) расширяет локальный четырёхбитный адрес слова до 16 бит нулями и регистрирует ответ чтения на один такт. Сигнал `i_avalon_chipselect` разрешает доступ. Сброс активен при единице. У старого интерфейса SOPC нет канала response. Состояние ускорителя программа проверяет через STATUS и ERROR.
-- SOPC Builder создаёт `dct_sopc_0.v`, `NiosSystem.v`, `NiosSystem.bsf`, `NiosSystem.qip` и `NiosSystem.sopcinfo`. Файлы SystemVerilog входят в проект через QIP. Сгенерированный QIP содержит абсолютные пути, при переносе проекта выполните Generate заново.
+- SOPC Builder создаёт `dct_sopc_0.v`, `NiosSystem.v`, `NiosSystem.bsf`, `NiosSystem.qip` и `NiosSystem.sopcinfo`. Файлы SystemVerilog входят в проект через QIP. Пути к исходникам DCT в QIP отсчитываются от каталога файла NiosSystem.qip.
 - В ModelSim используется та же система `NiosSystem.v` с тем же адаптером. Файл `de2_115_dct.sv` повторяет подключение контактов BDF. Сигналы DCT видны по пути `dut.u_nios.the_dct_sopc_0.dct_sopc_0.u_dct`.
 
 Режим памяти рассчитан на 1–4 блока за запуск. Потоковый Avalon-ST остаётся отдельным проектным вариантом. Прежние `into_extfunc_0` и `dct_index_bridge.v` в рабочую систему не входят.

@@ -25,17 +25,17 @@ if { [ string match "*ModelSim ALTERA*" [ vsim -version ] ] } {
 alias test_contents_files {if {[ file exists "contents_file_warning.txt" ]} { set ch [open "contents_file_warning.txt" r];  while { 1 } { if ([eof $ch]) {break}; gets $ch line; puts $line; }; close $ch; } }
 alias s "vlib work;
 _init_setup
-vlog -sv C:/UFY/VKR/peakrdl/0_system_if_sv/avalon_mm_intf.sv
-vlog -sv C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs_pkg.sv
-vlog -sv C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs.sv
-vlog -sv C:/UFY/VKR/peakrdl_dct_avalon/dct_avalon_wrapper.sv
-vlog -sv C:/UFY/VKR/dct8_1d_pipeline.sv
-vlog -sv C:/UFY/VKR/parallel_transpose_8x8.sv
-vlog -sv C:/UFY/VKR/top_2d_dct_8x8.sv
-vlog -sv C:/UFY/VKR/dct_top_level/memory/dct_mm_input_ram.sv
-vlog -sv C:/UFY/VKR/dct_top_level/memory/dct_fifo.sv
-vlog -sv C:/UFY/VKR/dct_top_level/dct_avalon_top.sv
-vlog -sv C:/UFY/VKR/DE2_115_SOPC_Test_XstA/dct_sopc.sv
+vlog -sv ../../peakrdl/0_system_if_sv/avalon_mm_intf.sv
+vlog -sv ../../peakrdl_dct_avalon/generated/dct_regs_pkg.sv
+vlog -sv ../../peakrdl_dct_avalon/generated/dct_regs.sv
+vlog -sv ../../peakrdl_dct_avalon/dct_avalon_wrapper.sv
+vlog -sv ../../rtl/dct8_1d_pipeline.sv
+vlog -sv ../../rtl/parallel_transpose_8x8.sv
+vlog -sv ../../rtl/top_2d_dct_8x8.sv
+vlog -sv ../../dct_top_level/memory/dct_mm_input_ram.sv
+vlog -sv ../../dct_top_level/memory/dct_fifo.sv
+vlog -sv ../../dct_top_level/dct_avalon_top.sv
+vlog -sv ../dct_sopc.sv
  
  
 vlog +incdir+.. ../NiosSystem.v;

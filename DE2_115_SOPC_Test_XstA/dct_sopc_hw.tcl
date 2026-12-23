@@ -9,18 +9,18 @@
 # | null 2026.12.18.15:36:21
 # | PeakRDL registers, input RAM, 2D DCT and result FIFO
 # | 
-# | C:/UFY/VKR/DE2_115_SOPC_Test_XstA/dct_sopc.sv
-# | 
-# |    ./C:/UFY/VKR/peakrdl/0_system_if_sv/avalon_mm_intf.sv syn, sim
-# |    ./C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs_pkg.sv syn, sim
-# |    ./C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs.sv syn, sim
-# |    ./C:/UFY/VKR/peakrdl_dct_avalon/dct_avalon_wrapper.sv syn, sim
-# |    ./C:/UFY/VKR/dct8_1d_pipeline.sv syn, sim
-# |    ./C:/UFY/VKR/parallel_transpose_8x8.sv syn, sim
-# |    ./C:/UFY/VKR/top_2d_dct_8x8.sv syn, sim
-# |    ./C:/UFY/VKR/dct_top_level/memory/dct_mm_input_ram.sv syn, sim
-# |    ./C:/UFY/VKR/dct_top_level/memory/dct_fifo.sv syn, sim
-# |    ./C:/UFY/VKR/dct_top_level/dct_avalon_top.sv syn, sim
+# | dct_sopc.sv
+# |
+# |    ../peakrdl/0_system_if_sv/avalon_mm_intf.sv syn, sim
+# |    ../peakrdl_dct_avalon/generated/dct_regs_pkg.sv syn, sim
+# |    ../peakrdl_dct_avalon/generated/dct_regs.sv syn, sim
+# |    ../peakrdl_dct_avalon/dct_avalon_wrapper.sv syn, sim
+# |    ../rtl/dct8_1d_pipeline.sv syn, sim
+# |    ../rtl/parallel_transpose_8x8.sv syn, sim
+# |    ../rtl/top_2d_dct_8x8.sv syn, sim
+# |    ../dct_top_level/memory/dct_mm_input_ram.sv syn, sim
+# |    ../dct_top_level/memory/dct_fifo.sv syn, sim
+# |    ../dct_top_level/dct_avalon_top.sv syn, sim
 # |    ./dct_sopc.sv syn, sim
 # | 
 # +-----------------------------------
@@ -55,16 +55,16 @@ set_module_property FIX_110_VIP_PATH false
 # +-----------------------------------
 # | files
 # | 
-add_file C:/UFY/VKR/peakrdl/0_system_if_sv/avalon_mm_intf.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs_pkg.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/peakrdl_dct_avalon/generated/dct_regs.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/peakrdl_dct_avalon/dct_avalon_wrapper.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/dct8_1d_pipeline.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/parallel_transpose_8x8.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/top_2d_dct_8x8.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/dct_top_level/memory/dct_mm_input_ram.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/dct_top_level/memory/dct_fifo.sv {SYNTHESIS SIMULATION}
-add_file C:/UFY/VKR/dct_top_level/dct_avalon_top.sv {SYNTHESIS SIMULATION}
+add_file ../peakrdl/0_system_if_sv/avalon_mm_intf.sv {SYNTHESIS SIMULATION}
+add_file ../peakrdl_dct_avalon/generated/dct_regs_pkg.sv {SYNTHESIS SIMULATION}
+add_file ../peakrdl_dct_avalon/generated/dct_regs.sv {SYNTHESIS SIMULATION}
+add_file ../peakrdl_dct_avalon/dct_avalon_wrapper.sv {SYNTHESIS SIMULATION}
+add_file ../rtl/dct8_1d_pipeline.sv {SYNTHESIS SIMULATION}
+add_file ../rtl/parallel_transpose_8x8.sv {SYNTHESIS SIMULATION}
+add_file ../rtl/top_2d_dct_8x8.sv {SYNTHESIS SIMULATION}
+add_file ../dct_top_level/memory/dct_mm_input_ram.sv {SYNTHESIS SIMULATION}
+add_file ../dct_top_level/memory/dct_fifo.sv {SYNTHESIS SIMULATION}
+add_file ../dct_top_level/dct_avalon_top.sv {SYNTHESIS SIMULATION}
 add_file dct_sopc.sv {SYNTHESIS SIMULATION}
 # | 
 # +-----------------------------------
